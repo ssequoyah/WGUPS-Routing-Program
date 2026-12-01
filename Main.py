@@ -29,7 +29,8 @@ def get_address_id(address, address_list):
     # if address exists, return index associated with it
     if address in address_list:
         return address_list.index(address)
-    # second loop in case of formatting differences since it will still find location
+    # second loop that will still find the address in the correct location
+    # regardless of formatting or grammar errors
     for i in range(len(address_list)):
         if address in address_list[i]:
             return i
@@ -42,7 +43,7 @@ def load_distances(filename):
     # Used encoding to remove BOM characters
     # Citing source Google Gemini (November 21, 2026), https://gemini.google.com
     with open(filename, encoding="utf-8-sig") as file:
-        # creates a 2D distance matrix
+        # creates and returns a 2D distance matrix
         return list(csv.reader(file))
 
 
@@ -66,7 +67,7 @@ def load_packages(filename, hash_table):
                     row[4],  # zip
                     row[5],  # deadline
                     row[6],  # weight
-                    "At Hub"
+                    "At Hub" # status - will update depending on time, see Package.py
                 )
                 # inserts key-value pair into the appropriate bucket of the hash table
                 hash_table.insert(package_id, package)
@@ -168,7 +169,7 @@ if __name__ == "__main__":
         departure=datetime.timedelta(hours=10, minutes=20)
     )
 
-    # leaves at 9:05 but must wait for a driver to return
+    # leaves at 9:05 but must wait for a driver to finish first
     truck3 = Truck.Truck(
         name="Truck 3",
         capacity=16,
@@ -213,6 +214,7 @@ if __name__ == "__main__":
         try:
             # user will be prompted to enter a valid time
             user_time = input("Enter a valid time in HH:MM:SS format: ")
+            # convert time to valid input
             h, m, s = user_time.split(":")
             converted_time = datetime.timedelta(hours=int(h), minutes=int(m), seconds=int(s))
 
@@ -229,6 +231,7 @@ if __name__ == "__main__":
                     print(package)
             # O(N^2)
             elif package_type.strip().lower() == "all":
+                # loop through packages and display information
                 for package_id in range(1, 41):
                     package = package_hash_table.lookup(package_id)
                     package.update_status(converted_time)
