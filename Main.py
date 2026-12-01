@@ -17,7 +17,7 @@ def load_addresses(filename):
     with open(filename, encoding="utf-8-sig") as file:
         # reads one row at a time
         for row in csv.reader(file):
-            # skips empty lines and adds to list if present, after stripping whitespace
+            # skips empty lines and adds to list if present (after stripping whitespace)
             if row:
                 addresses.append(row[2].strip())
     return addresses
@@ -125,6 +125,8 @@ def nearest_neighbor(truck, hash_table, address_list, distance_from_address):
         # updates delivery status
         closest.departure_time = truck.departure
         closest.delivery_time = truck.time
+        # add truck name to display in output
+        closest.truck = truck.name
 
 
 if __name__ == "__main__":
@@ -140,8 +142,11 @@ if __name__ == "__main__":
     package_nine.address = "410 S State St"
     package_nine.zipcode = "84111"
 
+    # create three truck objects - list truck name for identification in output
+
     # first to leave
     truck1 = Truck.Truck(
+        name="Truck 1",
         capacity=16,
         speed=18,
         load=None,
@@ -153,6 +158,7 @@ if __name__ == "__main__":
 
     # departs at 10:20 after address correction
     truck2 = Truck.Truck(
+        name="Truck 2",
         capacity=16,
         speed=18,
         load=None,
@@ -164,6 +170,7 @@ if __name__ == "__main__":
 
     # leaves at 9:05 but must wait for a driver to return
     truck3 = Truck.Truck(
+        name="Truck 3",
         capacity=16,
         speed=18,
         load=None,
